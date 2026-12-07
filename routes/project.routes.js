@@ -104,6 +104,20 @@ router.get('/', authMiddleware, getAllProjects);
 
 /**
  * @swagger
+ * /project/archived:
+ *   get:
+ *     summary: Obtener proyectos archivados
+ *     tags: [Project]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Lista de proyectos archivados
+ */
+router.get('/archived', authMiddleware, getArchivedProjects);
+
+/**
+ * @swagger
  * /project/{id}:
  *   get:
  *     summary: Obtener proyecto por ID
@@ -148,20 +162,6 @@ router.get('/:id', authMiddleware, getProjectById);
  *         description: Proyecto eliminado correctamente
  */
 router.delete('/:id', authMiddleware, deleteProject);
-
-/**
- * @swagger
- * /project/archived:
- *   get:
- *     summary: Obtener proyectos archivados
- *     tags: [Project]
- *     security:
- *       - bearerAuth: []
- *     responses:
- *       200:
- *         description: Lista de proyectos archivados
- */
-router.get('/archived', authMiddleware, getArchivedProjects);
 
 /**
  * @swagger
